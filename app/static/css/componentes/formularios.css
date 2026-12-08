@@ -1,0 +1,27 @@
+/* Formularios: campos, filas y acciones. */
+.formulario { margin-bottom: var(--espacio-m); }
+.campo { margin-bottom: var(--espacio-m); display: flex; flex-direction: column; gap: 4px; }
+.campo label { font-weight: bold; font-size: 14px; }
+input, select, textarea {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #bdbdbd;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  color: var(--negro);
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid #f2a7b1;
+  border-color: var(--rojo);
+}
+input[disabled] { background: var(--gris-claro); color: var(--gris); }
+.fila-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-m);
+  align-items: flex-end;
+}
+.fila-form .campo { flex: 1 1 200px; margin-bottom: 0; }
+.acciones-form { display: flex; gap: var(--espacio-s); flex-wrap: wrap; margin-top: var(--espacio-m); }
+.vista-previa { width: 120px; border-radius: 4px; margin-bottom: var(--espacio-s); }

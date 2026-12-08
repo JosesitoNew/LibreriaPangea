@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar libro' if libro else 'Nuevo libro' }}{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/admin.css') }}">{% endblock %}
+{% block contenido %}
+{% include "partials/_nav_admin.html" %}
+<h1 class="titulo-pagina">{{ 'Editar libro' if libro else 'Nuevo libro' }}</h1>
+
+<form method="post" enctype="multipart/form-data" class="formulario tarjeta-panel">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="fila-form">
+    <div class="campo">
+      <label for="titulo">Título</label>
+      <input id="titulo" name="titulo" maxlength="200" required value="{{ libro.titulo if libro else '' }}">
+    </div>
+    <div class="campo">
+      <label for="autor">Autor (opcional)</label>
+      <input id="autor" name="autor" maxlength="150" value="{{ libro.autor if libro and libro.autor else '' }}">
+    </div>
+  </div>
+  <div class="fila-form">
+    <div class="campo">
+      <label for="categoria_id">Categoría</label>
+      <select id="categoria_id" name="categoria_id" required>
+        <option value="">Seleccione</option>
+        {% for c in categorias %}
+          <option value="{{ c.id }}" {{ 'selected' if libro and libro.categoria_id == c.id }}>{{ c.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="campo">
+      <label for="precio_venta">Precio de venta (Bs.)</label>
+      <input id="precio_venta" name="precio_venta" type="number" step="0.01" min="0.01" required
+             value="{{ '%.2f'|format(libro.precio_venta) if libro and libro.precio_venta is not none else '' }}">
+    </div>
+    <div class="campo">
+      <label for="stock">Stock inicial</label>
+      {% if libro %}
+        <input id="stock" type="number" value="{{ libro.stock }}" disabled>
+        <span class="ayuda">El stock cambia con entradas, ajustes y ventas.</span>
+      {% else %}
+        <input id="stock" name="stock" type="number" min="0" value="0">
+      {% endif %}
+    </div>
+  </div>
+  <div class="campo">
+    <label for="contenido">Contenido (opcional, una línea por tema)</label>
+    <textarea id="contenido" name="contenido" rows="4" maxlength="5000">{{ libro.contenido if libro and libro.contenido else '' }}</textarea>
+  </div>
+  <div class="campo">
+    <label for="imagen">Portada (PNG, JPG o WEBP, máximo 2 MB)</label>
+    {% if libro and libro.imagen %}
+      <img class="vista-previa" src="{{ url_for('static', filename=libro.imagen) }}" alt="Portada actual">
+    {% endif %}
+    <input id="imagen" name="imagen" type="file" accept=".png,.jpg,.jpeg,.webp">
+  </div>
+  <div class="acciones-form">
+    <button class="boton boton--rojo" type="submit">Guardar</button>
+    <a class="boton boton--claro" href="{{ url_for('inventario.libros') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

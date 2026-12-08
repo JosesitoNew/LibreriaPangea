@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/login.css') }}">{% endblock %}
+{% block contenido %}
+<section class="acceso">
+  <div class="acceso__formulario">
+    <img class="acceso__logo" src="{{ url_for('static', filename='img/logo/logo.png') }}" alt="Librería Pangea">
+    <h1>Crear cuenta</h1>
+    <p class="ayuda">Con una cuenta puede consultar el catálogo. Si trabaja en la tienda, pida al administrador que le asigne el rol de cajero.</p>
+    <form method="post" class="formulario">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" maxlength="100" required>
+      </div>
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" maxlength="120" required>
+      </div>
+      <div class="campo">
+        <label for="contrasena">Contraseña (mínimo 8 caracteres)</label>
+        <input id="contrasena" name="contrasena" type="password" minlength="8" required autocomplete="new-password">
+      </div>
+      <div class="campo">
+        <label for="confirmar">Confirmar contraseña</label>
+        <input id="confirmar" name="confirmar" type="password" minlength="8" required autocomplete="new-password">
+      </div>
+      <button class="boton boton--rojo boton--bloque" type="submit">Crear cuenta</button>
+    </form>
+    <p class="acceso__registro">¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}">Inicia sesión</a></p>
+  </div>
+  <div class="acceso__imagen">
+    <img src="{{ url_for('static', filename='img/login/fondo.jpg') }}" alt="">
+  </div>
+</section>
+{% endblock %}

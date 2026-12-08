@@ -1,0 +1,26 @@
+/* Administración: navegación por secciones y tarjetas de formulario. */
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs);
+  border-bottom: 2px solid var(--gris-borde);
+  margin-bottom: var(--espacio-l);
+}
+.subnav a {
+  padding: 10px 14px;
+  color: var(--negro);
+  font-weight: bold;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+.subnav a:hover { color: var(--rojo); text-decoration: none; }
+.subnav a.activo { color: var(--rojo); border-bottom-color: var(--rojo); }
+.tarjeta-panel {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio-l);
+  margin-bottom: var(--espacio-l);
+}
+.error-pagina { text-align: center; padding: var(--espacio-xl) 0; }
+.error-pagina p { margin-bottom: var(--espacio-l); }

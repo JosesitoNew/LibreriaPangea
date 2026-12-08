@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Nuestras tiendas{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/catalogo.css') }}">{% endblock %}
+{% block contenido %}
+<h1 class="titulo-pagina centrado">Nuestras tiendas</h1>
+
+<section class="pasos">
+  <article class="paso">
+    <span class="paso__numero">1</span>
+    <h2>Elige tu libro</h2>
+    <p>Navega por especialidad o busca por título, autor o materia.</p>
+  </article>
+  <article class="paso">
+    <span class="paso__numero">2</span>
+    <h2>Consulta por WhatsApp</h2>
+    <p>Presiona el botón del libro. Se abre WhatsApp con el mensaje listo para enviar.</p>
+  </article>
+  <article class="paso">
+    <span class="paso__numero">3</span>
+    <h2>Recibe tu pedido</h2>
+    <p>Recoge en tienda o recibe tu compra con envío a nivel nacional, según lo acuerde con la librería.</p>
+  </article>
+</section>
+
+<section class="tiendas">
+  {% for t in tienda.tiendas %}
+    <article class="tienda {{ 'tienda--proyecto' if t.es_proyecto }}">
+      <h2>{{ t.nombre }}</h2>
+      <p><strong>{{ t.direccion }}</strong></p>
+      <p class="ayuda">{{ t.referencia }}</p>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

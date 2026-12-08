@@ -1,0 +1,12 @@
+<nav class="subnav" aria-label="Administración">
+  {% if current_user.rol == 'vendedor' %}
+    <a class="{{ 'activo' if seccion == 'panel' }}" href="{{ url_for('ventas.panel') }}">Ventas</a>
+  {% endif %}
+  <a class="{{ 'activo' if seccion == 'libros' }}" href="{{ url_for('inventario.libros') }}">Libros</a>
+  <a class="{{ 'activo' if seccion == 'categorias' }}" href="{{ url_for('inventario.categorias') }}">Categorías</a>
+  {% if current_user.es_administrador %}
+    <a class="{{ 'activo' if seccion == 'cuentas' }}" href="{{ url_for('admin.cuentas') }}">Cuentas</a>
+    <a class="{{ 'activo' if seccion == 'ventas' }}" href="{{ url_for('admin.ventas') }}">Ventas</a>
+    <a class="{{ 'activo' if seccion == 'reportes' }}" href="{{ url_for('reportes.reporte') }}">Reportes</a>
+  {% endif %}
+</nav>

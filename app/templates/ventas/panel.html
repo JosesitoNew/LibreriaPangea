@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Panel del cajero{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/panel.css') }}">
+{% endblock %}
+{% block contenido %}
+{% set seccion = 'panel' %}
+{% include "partials/_nav_admin.html" %}
+<h1 class="titulo-pagina">Panel del cajero</h1>
+
+<section class="bloque tarjeta-panel">
+  <h2 class="titulo-seccion">Buscar y registrar venta</h2>
+  <p class="ayuda">Busque el libro: verá su precio y cuántos quedan en stock. Pulse <strong>Añadir</strong> para venderlo. Ajuste la cantidad si hace falta y pulse <strong>Confirmar venta</strong>: el stock baja automáticamente. Si una línea no tiene stock suficiente, no se registra ninguna parte de la venta.</p>
+  <noscript><p class="alerta alerta--aviso">Para registrar ventas active JavaScript en el navegador.</p></noscript>
+
+  <div class="venta">
+    <div class="venta__busqueda">
+      <label class="sr-only" for="venta-buscar">Buscar libro para vender</label>
+      <input id="venta-buscar" type="search" autocomplete="off" placeholder="Buscar libro por título o autor">
+      <ul class="venta__resultados" id="venta-resultados" aria-live="polite"></ul>
+    </div>
+
+    <form method="post" action="{{ url_for('ventas.registrar_venta') }}" class="venta__carrito" id="venta-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3 class="venta__titulo">Venta actual</h3>
+      <p class="vacio" id="venta-vacio">Todavía no añadió libros.</p>
+      <ul class="venta__lineas" id="venta-lineas"></ul>
+      <div id="venta-campos"></div>
+      <dl class="venta__totales">
+        <div><dt>Libros</dt><dd id="venta-cantidad">0</dd></div>
+        <div class="venta__total"><dt>Total</dt><dd id="venta-total">Bs. 0.00</dd></div>
+      </dl>
+      <div class="venta__acciones">
+        <button class="boton boton--contorno" type="button" id="venta-vaciar">Vaciar</button>
+        <button class="boton boton--rojo" type="submit" id="venta-confirmar" disabled>Confirmar venta</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script type="application/json" id="venta-datos">{{ libros_venta|tojson }}</script>
+<script src="{{ url_for('static', filename='js/venta.js') }}" defer></script>
+{% endblock %}

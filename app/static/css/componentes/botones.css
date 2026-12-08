@@ -1,0 +1,66 @@
+/* Botones: rojo (acción principal), negro (secundaria), claro (terciaria). */
+.boton {
+  display: inline-block;
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
+  transition: background .15s, color .15s, border-color .15s, transform .15s;
+}
+.boton:hover { text-decoration: none; }
+.boton:focus-visible { outline: 3px solid #f2a7b1; outline-offset: 2px; }
+.boton--rojo { background: var(--rojo); color: var(--blanco); }
+.boton--rojo:hover { background: var(--rojo-oscuro); }
+.boton--negro { background: var(--negro); color: var(--blanco); }
+.boton--negro:hover { background: var(--gris-oscuro); }
+.boton--claro { background: var(--blanco); color: var(--negro); border-color: var(--gris-borde); }
+.boton--claro:hover { border-color: var(--negro); }
+.boton--contorno { background: transparent; color: var(--negro); border-color: var(--gris-borde); }
+.boton--contorno:hover { border-color: var(--rojo); color: var(--rojo); }
+.boton--bloque { display: block; width: 100%; }
+.boton--pequeno { padding: 6px 10px; font-size: 13px; }
+.boton:disabled, .boton--deshabilitado {
+  background: var(--gris-claro);
+  color: var(--gris);
+  cursor: not-allowed;
+}
+
+/* Consultar por WhatsApp (principal) y Ver más (secundario). */
+.boton--whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: var(--blanco);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(18, 140, 126, .35);
+}
+.boton--whatsapp:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(18, 140, 126, .45); filter: brightness(1.05); }
+.boton--whatsapp:active { transform: translateY(0); box-shadow: 0 2px 6px rgba(18, 140, 126, .4); }
+.boton--whatsapp .icono-boton { flex: none; }
+.boton--whatsapp-suave { background: #e7f8ee; color: #0e6b5e; box-shadow: none; border-color: #b6e8c9; }
+.boton--whatsapp-suave:hover { background: #d3f3e0; box-shadow: none; filter: none; }
+.boton--ver {
+  background: transparent;
+  color: var(--negro);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-color: var(--gris-borde);
+}
+.boton--ver::after { content: "→"; margin-left: 6px; display: inline-block; transition: transform .2s; }
+.boton--ver:hover { background: var(--rojo); border-color: var(--rojo); color: var(--blanco); }
+.boton--ver:hover::after { transform: translateX(4px); }
+.boton--no-disponible {
+  background: var(--gris-claro);
+  color: var(--gris);
+  border-radius: 999px;
+  border-color: var(--gris-borde);
+  cursor: not-allowed;
+  user-select: none;
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Error del sistema{% endblock %}
+{% block contenido %}
+<section class="error-pagina">
+  <h1>Ocurrió un error</h1>
+  <p>No se pudo completar la operación. Intente de nuevo en unos minutos.</p>
+  <a class="boton boton--rojo" href="{{ url_for('catalogo.inicio') }}">Volver al inicio</a>
+</section>
+{% endblock %}

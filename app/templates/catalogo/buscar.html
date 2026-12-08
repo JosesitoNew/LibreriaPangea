@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}{{ categoria.nombre if categoria else 'Búsqueda' }}{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/inicio.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/catalogo.css') }}">
+{% endblock %}
+{% block contenido %}
+<div class="inicio">
+  <aside class="inicio__lateral">
+    {% include "partials/_menu_categorias.html" %}
+  </aside>
+  <div class="inicio__principal">
+    <p class="migas">
+      <a href="{{ url_for('catalogo.inicio') }}">Catálogo</a><span>›</span>{% if categoria %}{{ categoria.nombre }}{% else %}Búsqueda{% endif %}
+    </p>
+    <div class="cabecera-listado">
+      <h1>
+        {% if categoria %}{{ categoria.nombre }}{% elif texto %}Resultados para «{{ texto }}»{% else %}Buscar libros{% endif %}
+      </h1>
+      {% if libros %}<p class="cabecera-listado__total">{{ libros|length }} {{ 'libro' if libros|length == 1 else 'libros' }}</p>{% endif %}
+    </div>
+    {% if aviso %}<p class="aviso-texto">{{ aviso }}</p>{% endif %}
+    <div class="cuadricula-libros">
+      {% for libro in libros %}
+        {% include "partials/_tarjeta_libro.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

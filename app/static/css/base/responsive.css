@@ -1,0 +1,97 @@
+/* Adaptación a distintos dispositivos (solo lo esencial).
+   Se carga al final de base.html para ajustar lo que definen las demás hojas.
+   Puntos de corte: 1200 (pantallas grandes), 1024 (tableta horizontal), 768 (tableta vertical),
+   600 (celular grande) y 420 (celular pequeño). */
+
+/* ---------- Pantallas grandes ---------- */
+@media (min-width: 1400px) {
+  :root { --ancho-max: 1320px; }
+  .cuadricula-libros { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* ---------- Tableta horizontal y laptops pequeñas ---------- */
+@media (max-width: 1024px) {
+  .encabezado__fila { gap: var(--espacio-m); }
+  .inicio { grid-template-columns: 220px 1fr; }
+  .cuadricula-libros { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .detalle-libro { gap: var(--espacio-l); padding: var(--espacio-l); }
+}
+
+/* ---------- Tableta vertical ---------- */
+@media (max-width: 768px) {
+  h1 { font-size: 22px; }
+  .principal { padding-top: var(--espacio-m); padding-bottom: var(--espacio-l); }
+
+  /* Encabezado: logo + cuenta arriba, buscador a todo el ancho abajo */
+  .encabezado { position: static; }
+  .encabezado__fila { gap: var(--espacio-s) var(--espacio-m); }
+  .encabezado__logo img { height: 44px; }
+  .encabezado__cuenta { order: 2; gap: var(--espacio-s) var(--espacio-m); justify-content: flex-end; flex: 1 1 auto; }
+  .encabezado__buscar { order: 3; flex: 1 1 100%; max-width: none; }
+
+  /* Menú lateral de categorías encima del contenido */
+  .inicio { grid-template-columns: 1fr; }
+  .inicio__lateral { position: static; }
+  .menu-categorias ul { max-height: 200px; }
+
+  .banner, .banner img { min-height: 200px; }
+  .banner__texto { padding: var(--espacio-m); }
+  .banner__texto h1 { font-size: 22px; }
+  .cabecera-listado h1 { font-size: 22px; }
+  .detalle-libro h1 { font-size: 24px; }
+  .detalle-libro .tarjeta-libro__precio { font-size: 26px; }
+  .detalle-libro__contenido { max-height: 260px; }
+
+  /* Tablas y formularios de administración */
+  .tabla { font-size: 13px; }
+  .tabla th, .tabla td { padding: 8px 6px; }
+  .subnav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .subnav a { white-space: nowrap; padding: 10px 12px; }
+  .tarjeta-panel { padding: var(--espacio-m); }
+  .fila-form .campo { flex-basis: 100%; }
+  .pie { padding: var(--espacio-l) 0; }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+  :root { --texto-base: 15px; }
+  .contenedor { padding: 0 12px; }
+  .titulo-seccion, h2 { font-size: 18px; }
+
+  .encabezado__saludo { display: none; }
+  .encabezado__cuenta { font-size: 13px; }
+  .encabezado__buscar input { padding: 9px 12px; }
+  .encabezado__buscar .boton { padding: 8px 14px; }
+
+  .cuadricula-categorias { gap: 10px; }
+  .categoria-tarjeta span { font-size: 14px; left: 10px; right: 10px; }
+  .tarjeta-libro__titulo { min-height: 0; }
+
+  .detalle-libro { padding: var(--espacio-m); gap: var(--espacio-m); }
+  .detalle-libro__portada { max-width: 260px; margin: 0 auto; }
+
+  .acciones-form > .boton, .buscador-stock .boton { flex: 1 1 100%; }
+  .tabla .acciones { white-space: normal; }
+  .pasos, .tiendas { grid-template-columns: 1fr; }
+  .acceso__formulario { padding: var(--espacio-m); }
+}
+
+/* ---------- Celulares pequeños ---------- */
+@media (max-width: 420px) {
+  .encabezado__logo img { height: 38px; }
+  .encabezado__cuenta { justify-content: flex-start; flex-basis: 100%; order: 3; }
+  .encabezado__buscar { order: 2; }
+  .cuadricula-libros { gap: 10px 8px; }
+  .tarjeta-libro__insignia { font-size: 10px; padding: 3px 7px; top: 6px; left: 6px; }
+  .banner__texto h1 { font-size: 19px; }
+  .cabecera-listado h1, .detalle-libro h1 { font-size: 20px; }
+}
+
+/* ---------- Pantallas táctiles: sin efectos de «hover» y botones cómodos de tocar ---------- */
+@media (hover: none) and (pointer: coarse) {
+  .tarjeta-libro:hover, .categoria-tarjeta:hover { transform: none; }
+  .categoria-tarjeta:hover img { transform: none; }
+  .boton { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .boton--pequeno { min-height: 36px; }
+  .menu-categorias li a { padding: 12px 10px; }
+}

@@ -1,0 +1,141 @@
+/* Tarjetas de libro, categorías y estados (disponible / agotado). */
+.cuadricula-libros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--espacio-l) var(--espacio-m);
+}
+.tarjeta-libro {
+  position: relative;
+  background: var(--blanco);
+  border: 1px solid #ececec;
+  border-radius: var(--radio-grande);
+  padding: 0 0 var(--espacio-m);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.tarjeta-libro:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); border-color: #e0e0e0; }
+.tarjeta-libro__enlace-portada { display: block; background: #efeeec; }
+.tarjeta-libro__portada {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  margin: 0;
+  background: #efeeec;
+}
+.tarjeta-libro__insignia {
+  position: absolute;
+  top: 10px; left: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+.tarjeta-libro__insignia--disponible { color: var(--verde); }
+.tarjeta-libro__insignia--agotado { color: var(--blanco); background: var(--rojo); }
+.tarjeta-libro__cuerpo { padding: var(--espacio-m) var(--espacio-m) 0; display: flex; flex-direction: column; flex: 1; }
+.tarjeta-libro__categoria {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gris);
+  margin-bottom: 4px;
+}
+.tarjeta-libro__titulo {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  min-height: 3.9em;
+  margin-bottom: var(--espacio-s);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tarjeta-libro__titulo a { color: var(--negro); }
+.tarjeta-libro__titulo a:hover { color: var(--rojo); text-decoration: none; }
+.tarjeta-libro__precio { font-size: 20px; font-weight: 800; color: var(--rojo); margin: 0 0 var(--espacio-xs); }
+.tarjeta-libro__acciones {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+  padding-top: var(--espacio-s);
+}
+.estado {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 var(--espacio-xs);
+}
+.estado--disponible { color: var(--verde); }
+.estado--agotado { color: var(--rojo); }
+.tarjeta-libro .estado { display: none; }
+
+.cuadricula-categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--espacio-m);
+}
+.categoria-tarjeta {
+  position: relative;
+  display: block;
+  border-radius: var(--radio-grande);
+  overflow: hidden;
+  color: var(--blanco);
+  background: var(--negro);
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--sombra);
+  transition: transform .2s, box-shadow .2s;
+}
+.categoria-tarjeta img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.categoria-tarjeta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.78));
+}
+.categoria-tarjeta span {
+  position: absolute;
+  left: 14px; right: 14px; bottom: 12px;
+  z-index: 1;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.categoria-tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra-alta); text-decoration: none; }
+.categoria-tarjeta:hover img { transform: scale(1.06); }
+
+@media (max-width: 600px) {
+  .cuadricula-libros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tarjeta-libro__cuerpo { padding: 10px 10px 0; }
+  .tarjeta-libro__titulo { font-size: 13px; }
+  .tarjeta-libro__precio { font-size: 17px; }
+  .tarjeta-libro .boton { padding: 9px 6px; font-size: 12.5px; }
+  .cuadricula-categorias { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Libro no disponible: portada en gris con franja visible. */
+.tarjeta-libro__enlace-portada { position: relative; }
+.tarjeta-libro--no-disponible .tarjeta-libro__portada { filter: grayscale(1); opacity: .55; }
+.tarjeta-libro--no-disponible .tarjeta-libro__precio { color: var(--gris); }
+.tarjeta-libro__velo {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  background: rgba(200, 16, 46, .88);
+}
+@media (max-width: 600px) { .tarjeta-libro__velo { font-size: 11px; letter-spacing: .08em; } }

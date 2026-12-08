@@ -1,0 +1,20 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Archivos privados
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Base de datos
+instance/*.db
+instance/*.sqlite
+instance/*.sqlite3
+
+# Archivos temporales
+*.log
+.DS_Store

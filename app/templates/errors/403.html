@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Acceso no permitido{% endblock %}
+{% block contenido %}
+<section class="error-pagina">
+  <h1>Acceso no permitido</h1>
+  <p>Su cuenta no tiene permiso para ver esta sección.</p>
+  <a class="boton boton--rojo" href="{{ url_for('catalogo.inicio') }}">Volver al inicio</a>
+</section>
+{% endblock %}

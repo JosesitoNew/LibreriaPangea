@@ -1,0 +1,16 @@
+/* Pie de página: descripción, contacto y redes. */
+.pie {
+  background: var(--negro);
+  color: #d6d6d6;
+  border-top: 4px solid var(--rojo);
+  padding: var(--espacio-xl) 0 var(--espacio-l);
+  font-size: 14px;
+}
+.pie a { color: #ffffff; }
+.pie__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espacio-l);
+}
+.pie__titulo { color: var(--blanco); font-size: 16px; text-transform: uppercase; letter-spacing: .04em; }
+.pie__legal { margin-top: var(--espacio-m); color: #9e9e9e; }

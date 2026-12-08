@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Inicia sesión{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/login.css') }}">{% endblock %}
+{% block contenido %}
+<section class="acceso">
+  <div class="acceso__formulario">
+    <img class="acceso__logo" src="{{ url_for('static', filename='img/logo/logo.png') }}" alt="Librería Pangea">
+    <h1>Inicia sesión</h1>
+
+    {% if google_disponible() %}
+      <a class="boton boton--bloque boton--claro" href="{{ url_for('auth.google_login') }}">Continuar con Google</a>
+    {% else %}
+      <button class="boton boton--bloque boton--claro" type="button" disabled>Continuar con Google</button>
+      <p class="ayuda">El inicio con Google requiere configurar sus credenciales (ver README).</p>
+    {% endif %}
+
+    <div class="separador"><span>o</span></div>
+
+    <form method="post" class="formulario">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" maxlength="120" required autocomplete="username">
+      </div>
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" required autocomplete="current-password">
+      </div>
+      <button class="boton boton--rojo boton--bloque" type="submit">Iniciar sesión</button>
+    </form>
+
+    <p class="acceso__registro">¿No tienes cuenta? <a href="{{ url_for('auth.registro') }}">Regístrate</a></p>
+    <p class="acceso__legal">
+      Al continuar aceptas nuestros <a href="{{ url_for('catalogo.legal', documento='terminos') }}">términos</a>
+      y <a href="{{ url_for('catalogo.legal', documento='privacidad') }}">privacidad</a>.
+    </p>
+  </div>
+  <div class="acceso__imagen">
+    <img src="{{ url_for('static', filename='img/login/fondo.jpg') }}" alt="">
+  </div>
+</section>
+{% endblock %}

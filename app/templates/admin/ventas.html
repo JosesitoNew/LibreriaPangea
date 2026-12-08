@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Ventas{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/admin.css') }}">{% endblock %}
+{% block contenido %}
+{% include "partials/_nav_admin.html" %}
+<h1 class="titulo-pagina">Todas las ventas</h1>
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead><tr><th>N.º</th><th>Fecha y hora</th><th>Vendedor</th><th>Total (Bs.)</th><th>Líneas</th></tr></thead>
+    <tbody>
+      {% for v in ventas %}
+        <tr>
+          <td>{{ v.id }}</td>
+          <td>{{ v.fecha_hora.strftime('%d/%m/%Y %H:%M') }}</td>
+          <td>{{ v.usuario.nombre }}</td>
+          <td>{{ '%.2f'|format(v.total) }}</td>
+          <td>{{ v.detalles|length }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="vacio">Aún no hay ventas registradas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

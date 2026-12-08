@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block titulo %}Reportes{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/admin.css') }}">{% endblock %}
+{% block contenido %}
+{% include "partials/_nav_admin.html" %}
+<h1 class="titulo-pagina">Reporte mensual</h1>
+
+<form method="get" action="{{ url_for('reportes.reporte') }}" class="formulario fila-form tarjeta-panel">
+  <div class="campo">
+    <label for="anio">Año</label>
+    <input id="anio" name="anio" type="number" min="2000" max="2100" value="{{ anio }}" required>
+  </div>
+  <div class="campo">
+    <label for="mes">Mes</label>
+    <select id="mes" name="mes">
+      {% for m in range(1, 13) %}
+        <option value="{{ m }}" {{ 'selected' if m == mes }}>{{ '%02d'|format(m) }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="boton boton--negro" type="submit">Ver reporte</button>
+</form>
+
+{% if datos %}
+  <div class="acciones-form">
+    <a class="boton boton--rojo" href="{{ url_for('reportes.reporte_pdf', anio=anio, mes=mes) }}">Descargar PDF</a>
+    <a class="boton boton--claro" href="{{ url_for('reportes.reporte_csv', anio=anio, mes=mes) }}">Descargar CSV</a>
+  </div>
+
+  <h2 class="titulo-seccion">Ventas por vendedor</h2>
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead><tr><th>Vendedor</th><th>Número de ventas</th><th>Total (Bs.)</th></tr></thead>
+      <tbody>
+        {% for f in datos.vendedores %}
+          <tr><td>{{ f.nombre }}</td><td>{{ f.ventas }}</td><td>{{ '%.2f'|format(f.total) }}</td></tr>
+        {% else %}
+          <tr><td colspan="3" class="vacio">No hay ventas en este mes.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="titulo-seccion">Ventas por libro</h2>
+  <div class="tabla-contenedor">
+    <table class="tabla">
+      <thead><tr><th>Libro</th><th>Ejemplares vendidos</th><th>Total (Bs.)</th></tr></thead>
+      <tbody>
+        {% for f in datos.libros %}
+          <tr><td>{{ f.titulo }}</td><td>{{ f.cantidad }}</td><td>{{ '%.2f'|format(f.total) }}</td></tr>
+        {% else %}
+          <tr><td colspan="3" class="vacio">No hay ventas en este mes.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <h2 class="titulo-seccion">Detalle por vendedor</h2>
+  {% for v in datos.detalle_vendedores %}
+    <h3 class="subtitulo-seccion">{{ v.nombre }}</h3>
+    <div class="tabla-contenedor">
+      <table class="tabla">
+        <thead><tr><th>Libro</th><th>Cantidad</th><th>Total (Bs.)</th></tr></thead>
+        <tbody>
+          {% for f in v.libros %}
+            <tr><td>{{ f.titulo }}</td><td>{{ f.cantidad }}</td><td>{{ '%.2f'|format(f.total) }}</td></tr>
+          {% endfor %}
+          <tr class="fila-subtotal"><td><strong>Subtotal</strong></td><td></td><td><strong>{{ '%.2f'|format(v.subtotal) }}</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="vacio">No hay ventas en este mes.</p>
+  {% endfor %}
+  <p class="total-general">Total general: <strong>{{ '%.2f'|format(datos.total_general) }} Bs.</strong></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Editar categoría{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/admin.css') }}">{% endblock %}
+{% block contenido %}
+{% include "partials/_nav_admin.html" %}
+<h1 class="titulo-pagina">Editar categoría</h1>
+<form method="post" enctype="multipart/form-data" class="formulario tarjeta-panel">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="campo">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" name="nombre" maxlength="60" required value="{{ categoria.nombre }}">
+  </div>
+  <div class="campo">
+    <label for="imagen">Imagen (opcional; deja vacío para conservar la actual)</label>
+    {% if categoria.imagen %}<p>Actual: {{ categoria.imagen }}</p>{% endif %}
+    <input id="imagen" name="imagen" type="file" accept=".png,.jpg,.jpeg,.webp">
+  </div>
+  <div class="acciones-form">
+    <button class="boton boton--rojo" type="submit">Guardar</button>
+    <a class="boton boton--claro" href="{{ url_for('inventario.categorias') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

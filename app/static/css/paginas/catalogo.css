@@ -1,0 +1,188 @@
+/* Páginas de catálogo: búsqueda, detalle del libro, tiendas y textos legales. */
+.menu-categorias {
+  background: var(--blanco);
+  border: 1px solid #ececec;
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+.menu-categorias__titulo {
+  font-size: 13px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 14px var(--espacio-m);
+  background: var(--negro);
+  color: var(--blanco);
+  border-bottom: 3px solid var(--rojo);
+}
+.menu-categorias ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+}
+.menu-categorias li { margin: 0; }
+.menu-categorias li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-s);
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--negro);
+}
+.menu-categorias li a:hover { background: var(--gris-claro); color: var(--rojo); text-decoration: none; }
+.menu-categorias li a.activa { background: #fbe9ec; color: var(--rojo); }
+.menu-categorias__total {
+  flex: none;
+  min-width: 26px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gris);
+  background: var(--gris-claro);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+.menu-categorias li a.activa .menu-categorias__total { background: var(--rojo); color: var(--blanco); }
+
+.migas { font-size: 13px; color: var(--gris); margin-bottom: var(--espacio-s); }
+.migas a { color: var(--gris); }
+.migas a:hover { color: var(--rojo); }
+.migas span { margin: 0 6px; }
+.cabecera-listado {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+  flex-wrap: wrap;
+  padding-bottom: var(--espacio-m);
+  margin-bottom: var(--espacio-l);
+  border-bottom: 1px solid #e4e2de;
+}
+.cabecera-listado h1 { margin: 0; font-size: 28px; font-weight: 800; }
+.cabecera-listado__total {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gris);
+  background: var(--blanco);
+  border: 1px solid #e4e2de;
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+.aviso-texto {
+  background: var(--blanco);
+  border: 1px dashed var(--gris-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio-l);
+  text-align: center;
+  color: var(--gris);
+}
+
+.detalle-libro {
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) 1fr;
+  gap: var(--espacio-xl);
+  align-items: start;
+  background: var(--blanco);
+  border: 1px solid #ececec;
+  border-radius: var(--radio-grande);
+  box-shadow: var(--sombra);
+  padding: var(--espacio-xl);
+}
+.detalle-libro__portada {
+  width: 100%;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-alta);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.detalle-libro__categoria {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fbe9ec;
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.detalle-libro__categoria a:hover { text-decoration: none; }
+.detalle-libro h1 { font-size: 30px; font-weight: 800; margin-top: var(--espacio-s); }
+.detalle-libro__autor { color: var(--gris); }
+.detalle-libro__contenido {
+  white-space: pre-line;
+  background: var(--gris-claro);
+  border-radius: var(--radio);
+  padding: var(--espacio-m);
+  max-height: 340px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+.detalle-libro .tarjeta-libro__acciones { grid-template-columns: repeat(2, minmax(0, 240px)); padding-top: var(--espacio-m); }
+.detalle-libro .tarjeta-libro__precio { font-size: 30px; }
+.detalle-libro .estado { display: inline-block; background: #e8f4ea; border-radius: 999px; padding: 3px 12px; }
+.detalle-libro .estado--agotado { background: #fbe9ec; }
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--espacio-m);
+  margin-bottom: var(--espacio-xl);
+}
+.paso {
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio-l);
+  text-align: center;
+  background: var(--blanco);
+}
+.paso__numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: var(--espacio-s);
+}
+.tiendas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--espacio-m);
+}
+.tienda {
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radio);
+  padding: var(--espacio-l);
+  background: var(--blanco);
+}
+.tienda--proyecto { border: 2px solid var(--rojo); }
+.texto-legal { max-width: 760px; }
+
+@media (max-width: 860px) {
+  .detalle-libro { grid-template-columns: 1fr; padding: var(--espacio-m); }
+  .detalle-libro .tarjeta-libro__acciones { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 960px) {
+  .menu-categorias ul { max-height: 230px; }
+}
+
+.aviso-no-disponible {
+  background: #fbe9ec;
+  border-left: 4px solid var(--rojo);
+  border-radius: var(--radio);
+  color: var(--rojo-oscuro);
+  font-weight: 600;
+  padding: var(--espacio-s) var(--espacio-m);
+}
+.detalle-libro .boton--whatsapp, .detalle-libro .boton--ver { padding: 13px 18px; font-size: 15px; }

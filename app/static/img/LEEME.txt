@@ -1,0 +1,19 @@
+CARPETAS DE IMÁGENES DE LA TIENDA
+==================================
+
+Las imágenes que aparecen en el sitio se guardan en estas carpetas.
+Los archivos actuales son MARCADORES DE POSICIÓN: reemplácelos por las imágenes finales
+usando EXACTAMENTE el mismo nombre de archivo (o cambie el nombre en la plantilla correspondiente).
+
+  logo/logo.png                 Logotipo de Librería Pangea (encabezado, login y pestaña del navegador)
+  inicio/banner.jpg             Banner grande de la página de inicio (recomendado 1200 x 400 px)
+  login/fondo.jpg               Fotografía de la columna derecha del inicio de sesión (800 x 800 px o similar)
+  libros/portada_default.png    Portada que se muestra cuando un libro no tiene portada propia (300 x 400 px)
+  categorias/default.png        Imagen que se muestra cuando una categoría no tiene imagen propia (400 x 300 px)
+  tiendas/                      Fotografías de las tiendas (opcional; no se usan todavía en las plantillas)
+
+Las portadas de los libros y las imágenes de las categorías NO se colocan a mano:
+el administrador las sube desde el sistema (Administración > Libros y Administración > Categorías).
+Quedan guardadas en img/libros/ e img/categorias/ y el sistema las enlaza automáticamente.
+
+Formatos aceptados para subir: PNG, JPG, JPEG o WEBP, de hasta 2 MB.

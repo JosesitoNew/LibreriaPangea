@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Página no encontrada{% endblock %}
+{% block contenido %}
+<section class="error-pagina">
+  <h1>Página no encontrada</h1>
+  <p>La dirección que buscó no existe o el libro ya no está disponible.</p>
+  <a class="boton boton--rojo" href="{{ url_for('catalogo.inicio') }}">Volver al inicio</a>
+</section>
+{% endblock %}

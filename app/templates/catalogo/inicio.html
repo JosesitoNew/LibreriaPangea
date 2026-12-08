@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/inicio.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/catalogo.css') }}">
+{% endblock %}
+{% block contenido %}
+<div class="inicio">
+  <aside class="inicio__lateral">
+    {% include "partials/_menu_categorias.html" %}
+  </aside>
+  <div class="inicio__principal">
+    <section class="banner">
+      <img src="{{ url_for('static', filename='img/inicio/banner.jpg') }}" alt="">
+      <div class="banner__texto">
+        <p class="banner__pre">Librería Pangea</p>
+        <h1>{{ tienda.lema }}</h1>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2 class="titulo-seccion">Categorías destacadas</h2>
+      <div class="cuadricula-categorias">
+        {% for categoria in categorias_destacadas %}
+          <a class="categoria-tarjeta" href="{{ url_for('catalogo.categoria', categoria_id=categoria.id) }}">
+            <img src="{{ url_for('static', filename=categoria.imagen or 'img/categorias/default.png') }}" alt="">
+            <span>{{ categoria.nombre }}</span>
+          </a>
+        {% else %}
+          <p class="vacio">Aún no hay categorías destacadas.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2 class="titulo-seccion">Productos destacados</h2>
+      <div class="cuadricula-libros">
+        {% for libro in libros_destacados %}
+          {% include "partials/_tarjeta_libro.html" %}
+        {% else %}
+          <p class="vacio">Aún no hay productos destacados.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

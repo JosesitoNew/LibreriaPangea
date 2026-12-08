@@ -1,0 +1,8 @@
+﻿categoria,titulo,pagina_pdf,precio_detectado,precio_importado,stock,observacion
+Matemáticas,Álgebra lineal,,55.00,55.00,3,
+Matemáticas,Cálculo II,,5.00,,1,"precio dudoso (5.00 Bs): no se importó, quedó como «Consultar precio»"
+Matemáticas,Cálculo II,,5.00,,1,duplicado exacto: omitido
+Educación infantil,Fábulas de Esopo,,12.00,12.00,2,
+Ingeniería de especialidades,Solucionario Mecánica de fluidos,,,,0,agotado: stock 0
+Ingeniería civil,Geometría descriptiva,4,65.00,65.00,3,
+Ingeniería civil,Hormigón armado,5,55.00,55.00,2,

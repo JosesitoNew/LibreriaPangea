@@ -1,0 +1,29 @@
+/* Variables de diseño: colores, espacios y tipografía de Librería Pangea.
+   Cambie aquí los colores y todo el sitio se actualiza. */
+:root {
+  --rojo: #c8102e;
+  --rojo-oscuro: #9e0c24;
+  --negro: #161616;
+  --gris-oscuro: #2b2b2b;
+  --gris: #6b6b6b;
+  --gris-borde: #d9d9d9;
+  --gris-claro: #f4f4f4;
+  --blanco: #ffffff;
+  --verde: #1e7b34;
+  --ambar: #8a5a00;
+
+  --radio: 10px;
+  --radio-grande: 16px;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sombra-alta: 0 12px 28px rgba(0, 0, 0, 0.14);
+  --fondo-pagina: #f6f5f3;
+  --espacio-xs: 4px;
+  --espacio-s: 8px;
+  --espacio-m: 16px;
+  --espacio-l: 24px;
+  --espacio-xl: 40px;
+  --ancho-max: 1200px;
+
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --texto-base: 16px;
+}

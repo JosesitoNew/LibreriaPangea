@@ -1,0 +1,12 @@
+/* Mensajes de aviso: éxito, error y aviso. */
+.alerta {
+  padding: 12px 16px;
+  border-radius: var(--radio);
+  margin-bottom: var(--espacio-m);
+  border-left: 5px solid;
+  font-size: 15px;
+}
+.alerta--exito { background: #e8f5ec; border-color: var(--verde); color: #164d25; }
+.alerta--error { background: #fdecef; border-color: var(--rojo); color: #7a0a1d; }
+.alerta--aviso { background: #fff6e0; border-color: var(--ambar); color: #5a3c00; }
+.aviso-texto { font-size: 16px; color: var(--gris); }

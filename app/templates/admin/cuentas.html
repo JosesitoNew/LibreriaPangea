@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Cuentas{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/admin.css') }}">{% endblock %}
+{% block contenido %}
+{% include "partials/_nav_admin.html" %}
+<h1 class="titulo-pagina">Cuentas</h1>
+<p class="ayuda">
+  <strong>Usuario:</strong> solo visualiza el catálogo. <strong>Cajero:</strong> registra ventas y añade o edita libros y categorías.
+  Las cuentas nuevas son «Usuario»; ascienda a cajero a quien trabaje en la tienda.
+</p>
+
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+      {% for u in usuarios %}
+        <tr>
+          <td>{{ u.nombre }}</td>
+          <td>{{ u.correo }}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin.cuenta_rol', usuario_id=u.id) }}" class="en-linea">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <label class="sr-only" for="rol-{{ u.id }}">Rol de {{ u.nombre }}</label>
+              <select id="rol-{{ u.id }}" name="rol" style="width:auto">
+                <option value="usuario" {{ 'selected' if u.rol == 'usuario' }}>Usuario</option>
+                <option value="vendedor" {{ 'selected' if u.rol == 'vendedor' }}>Cajero</option>
+              </select>
+              <button class="boton boton--claro boton--pequeno" type="submit">Guardar rol</button>
+            </form>
+          </td>
+          <td>{% if u.activo %}<span class="etiqueta etiqueta--ok">Activa</span>{% else %}<span class="etiqueta">Inactiva</span>{% endif %}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin.cuenta_activo', usuario_id=u.id, valor=0 if u.activo else 1) }}" class="en-linea">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="boton boton--claro boton--pequeno" type="submit">{{ 'Desactivar' if u.activo else 'Activar' }}</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="vacio">Aún no hay cuentas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

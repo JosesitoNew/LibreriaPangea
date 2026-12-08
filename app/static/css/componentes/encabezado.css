@@ -1,0 +1,66 @@
+/* Encabezado: logotipo, buscador y cuenta. */
+.encabezado {
+  background: var(--negro);
+  color: var(--blanco);
+  border-bottom: 3px solid var(--rojo);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+.encabezado__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-l);
+  padding-top: 10px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+.encabezado__logo img { height: 52px; width: auto; }
+.encabezado__buscar {
+  flex: 1 1 320px;
+  display: flex;
+  margin: 0;
+  max-width: 600px;
+  background: var(--blanco);
+  border-radius: 999px;
+  padding: 3px;
+}
+.encabezado__buscar input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+}
+.encabezado__buscar input:focus { outline: none; }
+.encabezado__buscar:focus-within { box-shadow: 0 0 0 3px #f2a7b1; }
+.encabezado__buscar .boton { border-radius: 999px; padding: 8px 20px; }
+.encabezado__cuenta {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-m);
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-left: auto;
+}
+.encabezado__cuenta a { color: var(--blanco); }
+.encabezado__cuenta a:hover { color: #f0c0c7; text-decoration: none; }
+.encabezado__cuenta .boton--negro { background: transparent; border-color: #6b6b6b; padding: 7px 14px; }
+.encabezado__cuenta .boton--negro:hover { border-color: var(--blanco); background: transparent; }
+.encabezado__saludo { color: #cfcfcf; }
+.enlace-boton {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--blanco);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Páginas interiores: solo logotipo y botón para volver al inicio (el buscador y la cuenta van en la página inicial). */
+.encabezado__volver { margin-left: auto; background: transparent; border-color: #6b6b6b; padding: 8px 16px; }
+.encabezado__volver:hover { border-color: var(--blanco); background: transparent; }

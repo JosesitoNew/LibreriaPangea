@@ -1,0 +1,88 @@
+/* Base: reset, tipografía, contenedor y utilidades generales. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: var(--texto-base);
+  line-height: 1.5;
+  color: var(--negro);
+  background: var(--fondo-pagina);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--rojo); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 var(--espacio-s); }
+h1 { font-size: 26px; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+p { margin: 0 0 var(--espacio-s); }
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 var(--espacio-m);
+}
+
+.principal {
+  flex: 1 0 auto;
+  padding-top: var(--espacio-l);
+  padding-bottom: var(--espacio-xl);
+}
+
+.saltar-contenido {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--negro);
+  color: var(--blanco);
+  padding: var(--espacio-s);
+  z-index: 100;
+}
+.saltar-contenido:focus { left: var(--espacio-s); }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.en-linea { display: inline; margin: 0; }
+.centrado { text-align: center; }
+.ayuda { color: var(--gris); font-size: 14px; }
+.vacio { color: var(--gris); padding: var(--espacio-m) 0; }
+.titulo-pagina { margin-bottom: var(--espacio-m); }
+.titulo-seccion {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--espacio-m);
+}
+.titulo-seccion::before {
+  content: "";
+  width: 5px; height: 1.1em;
+  border-radius: 3px;
+  background: var(--rojo);
+}
+.bloque { margin-bottom: var(--espacio-xl); }
+.encabezado-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+  margin-bottom: var(--espacio-m);
+}
+.total-general { font-size: 18px; margin-top: var(--espacio-m); }

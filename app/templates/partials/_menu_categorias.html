@@ -1,0 +1,14 @@
+<nav class="menu-categorias" aria-label="Categorías">
+  <h2 class="menu-categorias__titulo">Categorías</h2>
+  <ul>
+    {% for fila in menu %}
+      {% set activa = categoria is defined and categoria and categoria.id == fila.categoria.id %}
+      <li>
+        <a href="{{ url_for('catalogo.categoria', categoria_id=fila.categoria.id) }}"{% if activa %} class="activa" aria-current="page"{% endif %}>
+          <span>{{ fila.categoria.nombre }}</span>
+          <span class="menu-categorias__total">{{ fila.total }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

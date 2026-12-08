@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block titulo %}Libros{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/admin.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/panel.css') }}">
+{% endblock %}
+{% block contenido %}
+{% include "partials/_nav_admin.html" %}
+<div class="encabezado-seccion">
+  <h1 class="titulo-pagina">Libros</h1>
+  <a class="boton boton--rojo" href="{{ url_for('inventario.libro_nuevo') }}">Nuevo libro</a>
+</div>
+
+<form method="get" action="{{ url_for('inventario.libros') }}" class="buscador-stock" role="search">
+  <input type="search" name="q" value="{{ texto }}" maxlength="100"
+         placeholder="Buscar libro por título, autor o categoría" aria-label="Buscar libro">
+  <button class="boton boton--negro" type="submit">Buscar</button>
+  {% if texto %}<a class="boton boton--claro" href="{{ url_for('inventario.libros') }}">Limpiar</a>{% endif %}
+</form>
+{% if texto %}<p class="ayuda">{{ libros|length }} {{ 'resultado' if libros|length == 1 else 'resultados' }} para «{{ texto }}»</p>{% endif %}
+
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead>
+      <tr><th>Título</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for libro in libros %}
+        <tr>
+          <td>{{ libro.titulo }}<br><span class="ayuda">{{ libro.autor or "" }}</span></td>
+          <td>{{ libro.categoria.nombre }}</td>
+          <td>{{ libro.precio_texto }}</td>
+          <td>{{ libro.stock }}</td>
+          <td>
+            {% if libro.activo %}<span class="etiqueta etiqueta--ok">Activo</span>{% else %}<span class="etiqueta">Inactivo</span>{% endif %}
+            {% if libro.destacado %}<span class="etiqueta etiqueta--rojo">Destacado</span>{% endif %}
+          </td>
+          <td class="acciones">
+            <a class="boton boton--claro boton--pequeno" href="{{ url_for('inventario.libro_editar', libro_id=libro.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('inventario.libro_destacar', libro_id=libro.id) }}" class="en-linea">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="boton boton--claro boton--pequeno" type="submit">{{ 'Quitar destacado' if libro.destacado else 'Destacar' }}</button>
+            </form>
+            <form method="post" action="{{ url_for('inventario.libro_activo', libro_id=libro.id) }}" class="en-linea">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="activo" value="{{ '0' if libro.activo else '1' }}">
+              <button class="boton boton--claro boton--pequeno" type="submit" data-confirmar="{{ '¿Desactivar este libro? Dejará de mostrarse en el catálogo.' if libro.activo else '' }}">
+                {{ 'Desactivar' if libro.activo else 'Activar' }}
+              </button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="vacio">{{ 'No hay libros que coincidan con la búsqueda.' if texto else 'Aún no hay libros registrados.' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<section class="bloque tarjeta-panel">
+  <h2 class="titulo-seccion">Registrar entrada o ajuste de inventario</h2>
+  <p class="ayuda">Las ventas descuentan el stock solas. Use esta opción para mercadería nueva o para corregir diferencias del inventario físico.</p>
+  <form method="post" action="{{ url_for('inventario.libro_movimiento') }}" class="formulario fila-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="campo">
+      <label for="mov-buscar">Libro</label>
+      <input id="mov-buscar" type="search" autocomplete="off" placeholder="Escriba para buscar el libro" data-filtrar-select="mov-libro">
+      <select id="mov-libro" aria-label="Libro elegido" name="libro_id" required>
+        {% for libro in todos %}<option value="{{ libro.id }}">{{ libro.titulo }} (stock {{ libro.stock }})</option>{% endfor %}
+      </select>
+      <span class="ayuda" data-filtrar-info></span>
+    </div>
+    <div class="campo">
+      <label for="mov-tipo">Tipo</label>
+      <select id="mov-tipo" name="tipo">
+        <option value="entrada">Entrada (suma)</option>
+        <option value="ajuste">Ajuste (suma o resta)</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="mov-cantidad">Cantidad</label>
+      <input id="mov-cantidad" name="cantidad" type="number" required value="1">
+    </div>
+    <button class="boton boton--negro" type="submit">Registrar</button>
+  </form>
+</section>
+{% endblock %}

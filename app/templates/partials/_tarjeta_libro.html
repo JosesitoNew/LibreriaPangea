@@ -1,0 +1,22 @@
+<article class="tarjeta-libro{% if not libro.disponible %} tarjeta-libro--no-disponible{% endif %}">
+  <a class="tarjeta-libro__enlace-portada" href="{{ url_for('catalogo.libro', libro_id=libro.id) }}" tabindex="-1" aria-hidden="true">
+    <img class="tarjeta-libro__portada" loading="lazy"
+         src="{{ url_for('static', filename=libro.imagen or 'img/libros/portada_default.png') }}"
+         alt="Portada de {{ libro.titulo }}">
+    {% if not libro.disponible %}<span class="tarjeta-libro__velo">No disponible</span>{% endif %}
+  </a>
+  <span class="tarjeta-libro__insignia tarjeta-libro__insignia--{{ 'disponible' if libro.disponible else 'agotado' }}">{{ libro.estado }}</span>
+  <div class="tarjeta-libro__cuerpo">
+    <p class="tarjeta-libro__categoria">{{ libro.categoria.nombre }}</p>
+    <h3 class="tarjeta-libro__titulo"><a href="{{ url_for('catalogo.libro', libro_id=libro.id) }}">{{ libro.titulo }}</a></h3>
+    <p class="tarjeta-libro__precio">{{ libro.precio_texto }}</p>
+    <div class="tarjeta-libro__acciones">
+      {% if libro.disponible %}
+        <a class="boton boton--whatsapp" href="{{ whatsapp_url(libro) }}" target="_blank" rel="noopener">{% include "partials/_icono_whatsapp.html" %}<span>Consultar por WhatsApp</span></a>
+      {% else %}
+        <span class="boton boton--no-disponible" role="note">No disponible</span>
+      {% endif %}
+      <a class="boton boton--ver" href="{{ url_for('catalogo.libro', libro_id=libro.id) }}">Ver más</a>
+    </div>
+  </div>
+</article>

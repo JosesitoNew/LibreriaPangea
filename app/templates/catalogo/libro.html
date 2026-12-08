@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}{{ libro.titulo }}{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/inicio.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/catalogo.css') }}">
+{% endblock %}
+{% block contenido %}
+<div class="inicio">
+  <aside class="inicio__lateral">
+    {% include "partials/_menu_categorias.html" %}
+  </aside>
+  <div class="inicio__principal">
+    <p class="migas">
+      <a href="{{ url_for('catalogo.inicio') }}">Catálogo</a><span>›</span>
+      <a href="{{ url_for('catalogo.categoria', categoria_id=libro.categoria.id) }}">{{ libro.categoria.nombre }}</a><span>›</span>{{ libro.titulo }}
+    </p>
+    <article class="detalle-libro">
+      <img class="detalle-libro__portada"
+           src="{{ url_for('static', filename=libro.imagen or 'img/libros/portada_default.png') }}"
+           alt="Portada de {{ libro.titulo }}">
+      <div class="detalle-libro__datos">
+        <p class="detalle-libro__categoria">
+          <a href="{{ url_for('catalogo.categoria', categoria_id=libro.categoria.id) }}">{{ libro.categoria.nombre }}</a>
+        </p>
+        <h1>{{ libro.titulo }}</h1>
+        {% if libro.autor %}<p class="detalle-libro__autor">Autor: {{ libro.autor }}</p>{% endif %}
+        <p class="tarjeta-libro__precio">{{ libro.precio_texto }}</p>
+        <p class="estado estado--{{ 'disponible' if libro.disponible else 'agotado' }}">{{ libro.estado }}</p>
+        {% if libro.contenido %}
+          <h2 class="titulo-seccion">Contenido</h2>
+          <p class="detalle-libro__contenido">{{ libro.contenido }}</p>
+        {% endif %}
+        {% if not libro.disponible %}
+          <p class="aviso-no-disponible">Este libro no está disponible por el momento.</p>
+        {% endif %}
+        <div class="tarjeta-libro__acciones">
+          {% if libro.disponible %}
+            <a class="boton boton--whatsapp" href="{{ whatsapp_url(libro) }}" target="_blank" rel="noopener">{% include "partials/_icono_whatsapp.html" %}<span>Consultar por WhatsApp</span></a>
+          {% else %}
+            <a class="boton boton--whatsapp boton--whatsapp-suave" href="{{ whatsapp_url(libro) }}" target="_blank" rel="noopener">{% include "partials/_icono_whatsapp.html" %}<span>Preguntar si volverá a llegar</span></a>
+          {% endif %}
+          <a class="boton boton--ver" href="{{ url_for('catalogo.inicio') }}">Volver al catálogo</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+{% endblock %}

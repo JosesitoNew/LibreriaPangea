@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Categorías{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/admin.css') }}">{% endblock %}
+{% block contenido %}
+{% include "partials/_nav_admin.html" %}
+<h1 class="titulo-pagina">Categorías</h1>
+
+<section class="bloque tarjeta-panel">
+  <h2 class="titulo-seccion">Nueva categoría</h2>
+  <form method="post" action="{{ url_for('inventario.categoria_nueva') }}" enctype="multipart/form-data" class="formulario fila-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" maxlength="60" required>
+    </div>
+    <div class="campo">
+      <label for="imagen">Imagen (opcional)</label>
+      <input id="imagen" name="imagen" type="file" accept=".png,.jpg,.jpeg,.webp">
+    </div>
+    <button class="boton boton--rojo" type="submit">Crear</button>
+  </form>
+</section>
+
+<div class="tabla-contenedor">
+  <table class="tabla">
+    <thead><tr><th>Categoría</th><th>Destacada en el inicio</th><th>Acción</th></tr></thead>
+    <tbody>
+      {% for c in categorias %}
+        <tr>
+          <td>{{ c.nombre }}</td>
+          <td>{{ 'Sí' if c.destacada else 'No' }}</td>
+          <td class="acciones">
+            <a class="boton boton--claro boton--pequeno" href="{{ url_for('inventario.categoria_editar', categoria_id=c.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('inventario.categoria_destacar', categoria_id=c.id) }}" class="en-linea">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="boton boton--claro boton--pequeno" type="submit">{{ 'Quitar destacado' if c.destacada else 'Destacar' }}</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3" class="vacio">Aún no hay categorías.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

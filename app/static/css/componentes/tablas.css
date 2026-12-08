@@ -1,0 +1,29 @@
+/* Tablas de administración y panel. */
+.tabla-contenedor { overflow-x: auto; margin-bottom: var(--espacio-m); }
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--blanco);
+}
+.tabla th, .tabla td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--gris-borde);
+  vertical-align: top;
+}
+.tabla th { background: var(--gris-claro); font-size: 13px; text-transform: uppercase; letter-spacing: .02em; }
+.tabla .acciones { white-space: nowrap; }
+.tabla .acciones > * { margin-bottom: 4px; }
+.etiqueta {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+  background: var(--gris-claro);
+  color: var(--gris-oscuro);
+  margin-right: 4px;
+}
+.etiqueta--ok { background: #e3f4e8; color: var(--verde); }
+.etiqueta--rojo { background: #fbe3e7; color: var(--rojo-oscuro); }
